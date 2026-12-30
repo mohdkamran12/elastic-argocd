@@ -24,7 +24,7 @@ metadata:
   name: kibana
 spec:
   type: LoadBalancer
-  loadBalancerSourceRanges: ["154.192.48.93/32"]
+  loadBalancerSourceRanges: ["182.180.52.166/32"]
   selector: {app: kibana}
   ports:
   - port: 80
