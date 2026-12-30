@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kibana
+spec:
+  selector:
+    matchLabels: {app: kibana}
+  template:
+    metadata:
+      labels: {app: kibana}
+    spec:
+      containers:
+      - name: kibana
+        image: docker.elastic.co/kibana/kibana:8.19.0
+        env:
+        - {name: ELASTICSEARCH_HOSTS, value: "http://elasticsearch:9200"}
+        resources:
+          requests: {cpu: 250m, memory: 768Mi}
+          limits: {memory: 1536Mi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kibana
+spec:
+  type: LoadBalancer
+  loadBalancerSourceRanges: ["154.192.48.93/32"]
+  selector: {app: kibana}
+  ports:
+  - port: 80
+    targetPort: 5601
